@@ -7,33 +7,37 @@
   <script src="/socket.io/socket.io.js"></script>
   <style>
     :root {
-      --bg: #f2f3f5;
+      --bg: #eff2f5;
       --surface: #ffffff;
-      --glass: rgba(255, 255, 255, 0.82);
-      --glass-border: rgba(255, 255, 255, 0.9);
-      --text: #111827;
-      --subtext: #6b7280;
-      --accent: #2aabee;
-      --accent-dark: #229ed9;
-      --divider: rgba(0, 0, 0, 0.06);
-      --msg-out: #eeffde;
+      --glass: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --text: #18222d;
+      --subtext: #6c7883;
+      --accent: #3390ec;
+      --accent-dark: #2481cc;
+      --divider: rgba(24, 34, 45, 0.08);
+      --msg-out: #effdde;
       --msg-in: #ffffff;
-      --chat-bg: #dbe6d1;
-      --shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+      --chat-bg: #d9e5cf;
+      --shadow-3d: 0 8px 20px rgba(24, 34, 45, 0.09), 0 2px 0 rgba(255, 255, 255, 0.85) inset, 0 -2px 0 rgba(24, 34, 45, 0.07) inset;
+      --text-3d: 0 2px 0 rgba(255, 255, 255, 0.75), 0 4px 10px rgba(24, 34, 45, 0.14);
+      --text-3d-sm: 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 5px rgba(24, 34, 45, 0.12);
     }
 
     body.dark {
-      --bg: #0f1419;
-      --surface: #1b222c;
-      --glass: rgba(27, 34, 44, 0.84);
+      --bg: #0e1621;
+      --surface: #17212b;
+      --glass: rgba(23, 33, 43, 0.88);
       --glass-border: rgba(255, 255, 255, 0.08);
-      --text: #f3f4f6;
-      --subtext: #9ca3af;
+      --text: #f5f9fc;
+      --subtext: #7f91a4;
       --divider: rgba(255, 255, 255, 0.07);
       --msg-out: #2b5278;
       --msg-in: #182533;
-      --chat-bg: #0e1621;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --chat-bg: #0b121b;
+      --shadow-3d: 0 10px 24px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.09) inset, 0 -2px 0 rgba(0, 0, 0, 0.45) inset;
+      --text-3d: 0 2px 0 rgba(0, 0, 0, 0.65), 0 5px 12px rgba(0, 0, 0, 0.45);
+      --text-3d-sm: 0 1px 0 rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -52,6 +56,24 @@
       color: var(--text);
     }
 
+    /* Объемный 3D-текст для заголовков и текстовых элементов */
+    .t3d-title {
+      transform-style: preserve-3d;
+      text-shadow: var(--text-3d);
+      transition: transform 0.18s ease-out;
+    }
+
+    .t3d-text {
+      transform-style: preserve-3d;
+      text-shadow: var(--text-3d-sm);
+      transition: transform 0.18s ease-out;
+    }
+
+    .tilt-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, box-shadow 0.18s ease;
+    }
+
     .app-shell {
       max-width: 480px;
       height: 100dvh;
@@ -61,71 +83,81 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 0 40px rgba(0,0,0,0.08);
+      perspective: 1100px;
+      box-shadow: 0 0 48px rgba(0, 0, 0, 0.12);
     }
 
-    /* ==================== 3D REGISTRATION ==================== */
+    /* ==================== TELEGRAM REGISTRATION ==================== */
     #auth-screen {
       position: absolute;
       inset: 0;
       z-index: 100;
-      background: radial-gradient(circle at 20% 15%, #dff3ff 0%, #f2f5f9 48%, #e4ecf7 100%);
+      background: linear-gradient(180deg, #e7eff7 0%, #f4f7fa 55%, #e5edf5 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px 20px;
-      perspective: 1100px;
+      perspective: 1200px;
       overflow-y: auto;
     }
 
     body.dark #auth-screen {
-      background: radial-gradient(circle at 20% 15%, #16293d 0%, #0f1419 55%, #0b0f14 100%);
+      background: linear-gradient(180deg, #131d29 0%, #0e1621 55%, #090e15 100%);
     }
 
-    .plane-stage {
-      width: 112px;
-      height: 112px;
-      margin-bottom: 18px;
+    .plane-stage-3d {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 16px;
       transform-style: preserve-3d;
-      animation: float3d 4s ease-in-out infinite;
+      animation: planeFloat3d 3.8s ease-in-out infinite;
     }
 
-    @keyframes float3d {
-      0%, 100% { transform: translateY(0px) rotateX(6deg) rotateY(-8deg); }
-      50% { transform: translateY(-10px) rotateX(-6deg) rotateY(10deg); }
+    @keyframes planeFloat3d {
+      0%, 100% { transform: translateY(0px) rotateX(10deg) rotateY(-12deg); }
+      50% { transform: translateY(-8px) rotateX(-8deg) rotateY(12deg); }
     }
 
-    .plane-orb {
+    .plane-badge-3d {
       width: 100%;
       height: 100%;
-      border-radius: 34px;
-      background: linear-gradient(145deg, #37bbfe, #1c93d1);
+      border-radius: 28px;
+      background: linear-gradient(155deg, #43a5f5 0%, #2481cc 100%);
       box-shadow:
-        0 20px 35px rgba(34, 158, 217, 0.35),
-        inset 0 2px 4px rgba(255,255,255,0.6),
-        inset 0 -6px 12px rgba(0,0,0,0.18);
+        0 16px 30px rgba(36, 129, 204, 0.32),
+        0 2px 0 rgba(255, 255, 255, 0.55) inset,
+        0 -5px 0 rgba(16, 78, 130, 0.45) inset;
       display: flex;
       align-items: center;
       justify-content: center;
+      transform: translateZ(20px);
     }
 
     .auth-card-3d {
       width: 100%;
-      max-width: 390px;
+      max-width: 388px;
       background: var(--glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--glass-border);
-      border-radius: 28px;
-      padding: 26px 22px;
-      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-3d);
       transform-style: preserve-3d;
-      transition: transform 0.2s ease-out;
+      transition: transform 0.16s ease-out;
+    }
+
+    .auth-step {
+      display: none;
+    }
+
+    .auth-step.active {
+      display: block;
     }
 
     .auth-title {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 700;
       text-align: center;
       margin-bottom: 6px;
@@ -135,12 +167,12 @@
       font-size: 14px;
       color: var(--subtext);
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.45;
       margin-bottom: 20px;
     }
 
     .field-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .field-label {
@@ -148,68 +180,127 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--accent-dark);
-      margin-bottom: 6px;
-      padding-left: 4px;
+      margin-bottom: 5px;
+      padding-left: 2px;
+      text-shadow: var(--text-3d-sm);
     }
 
-    .tg-input {
+    .tg-input, .tg-select {
       width: 100%;
-      height: 48px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(42, 171, 238, 0.28);
+      height: 46px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(51, 144, 236, 0.25);
       background: var(--surface);
       color: var(--text);
-      padding: 0 14px;
-      font-size: 16px;
+      padding: 0 13px;
+      font-size: 15px;
       outline: none;
+      box-shadow: 0 3px 8px rgba(24, 34, 45, 0.05), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .tg-input:focus {
+    body.dark .tg-input, body.dark .tg-select {
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+    }
+
+    .tg-input:focus, .tg-select:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(42, 171, 238, 0.15);
+      box-shadow: 0 0 0 3px rgba(51, 144, 236, 0.16);
+    }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px;
+    }
+
+    .code-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0 8px;
+    }
+
+    .code-digit {
+      height: 52px;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 700;
+      border-radius: 13px;
+      border: 1.5px solid rgba(51, 144, 236, 0.28);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow-3d);
+    }
+
+    .code-digit:focus {
+      border-color: var(--accent);
+    }
+
+    .code-hint-box {
+      background: rgba(51, 144, 236, 0.1);
+      border: 1px solid rgba(51, 144, 236, 0.22);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 12px;
     }
 
     .btn-3d {
       width: 100%;
-      height: 50px;
+      height: 48px;
       border: none;
-      border-radius: 15px;
-      background: linear-gradient(180deg, #33b5f7 0%, #229ed9 100%);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #3b99f5 0%, #2481cc 100%);
       color: #fff;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(34, 158, 217, 0.35), inset 0 1px 1px rgba(255,255,255,0.45);
-      transition: transform 0.12s, box-shadow 0.12s;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 18px rgba(36, 129, 204, 0.3), 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 -3px 0 rgba(16, 76, 126, 0.5) inset;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
       margin-top: 6px;
     }
 
     .btn-3d:active {
       transform: translateY(2px) scale(0.99);
-      box-shadow: 0 4px 10px rgba(34, 158, 217, 0.25);
+      box-shadow: 0 3px 8px rgba(36, 129, 204, 0.22);
+    }
+
+    .btn-link-3d {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--accent-dark);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 4px 0;
+      cursor: pointer;
+      text-shadow: var(--text-3d-sm);
     }
 
     .avatar-picker-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .avatar-upload-circle {
-      width: 86px;
-      height: 86px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2aabee, #1d8ec7);
+      background: linear-gradient(155deg, #43a5f5, #2481cc);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
       cursor: pointer;
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(42, 171, 238, 0.3);
-      position: relative;
+      box-shadow: var(--shadow-3d);
     }
 
     .avatar-upload-circle img {
@@ -219,7 +310,7 @@
     }
 
     .error-banner {
-      color: #ef4444;
+      color: #e11d48;
       font-size: 13px;
       text-align: center;
       margin-top: 10px;
@@ -233,13 +324,13 @@
       flex-direction: column;
       overflow-y: auto;
       padding-bottom: 92px;
+      perspective: 1000px;
     }
 
     .tab-view.active {
       display: flex;
     }
 
-    /* Top Header */
     .top-bar {
       padding: 14px 16px 10px;
       display: flex;
@@ -252,10 +343,9 @@
     }
 
     .brand-title {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--accent-dark);
-      letter-spacing: -0.3px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -266,19 +356,21 @@
       height: 9px;
       border-radius: 50%;
       background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
     }
 
     .conn-dot.offline {
       background: #f59e0b;
-      box-shadow: 0 0 8px #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
     }
 
     .search-box {
       margin: 0 16px 12px;
       height: 40px;
       border-radius: 20px;
-      background: rgba(120, 120, 128, 0.12);
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      box-shadow: var(--shadow-3d);
       display: flex;
       align-items: center;
       padding: 0 14px;
@@ -294,39 +386,46 @@
       color: var(--text);
     }
 
-    /* Chat List */
+    /* Chat & Contact Items in 3D */
     .chat-list {
       display: flex;
       flex-direction: column;
+      gap: 8px;
+      padding: 0 12px;
     }
 
     .chat-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 16px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      box-shadow: var(--shadow-3d);
       cursor: pointer;
-      transition: background 0.15s;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease;
     }
 
     .chat-item:active {
-      background: rgba(42, 171, 238, 0.08);
+      transform: translateY(2px) scale(0.99);
     }
 
     .avatar {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      background: linear-gradient(155deg, #43a5f5, #2481cc);
       color: #fff;
       font-weight: 700;
-      font-size: 19px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      position: relative;
       overflow: hidden;
+      box-shadow: 0 6px 14px rgba(36, 129, 204, 0.25), 0 1px 0 rgba(255, 255, 255, 0.45) inset;
     }
 
     .avatar img {
@@ -337,20 +436,19 @@
 
     .online-badge {
       position: absolute;
-      right: 16px;
-      bottom: 10px;
+      right: 0;
+      bottom: 0;
       width: 13px;
       height: 13px;
       border-radius: 50%;
       background: #22c55e;
-      border: 2.5px solid var(--bg);
+      border: 2.5px solid var(--surface);
     }
 
     .chat-meta {
       flex: 1;
       min-width: 0;
-      border-bottom: 1px solid var(--divider);
-      padding-bottom: 10px;
+      transform: translateZ(8px);
     }
 
     .chat-top-row {
@@ -389,7 +487,7 @@
     }
 
     .unread-pill {
-      background: var(--accent);
+      background: linear-gradient(180deg, #3b99f5, #2481cc);
       color: #fff;
       font-size: 12px;
       font-weight: 700;
@@ -400,17 +498,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 3px 8px rgba(36, 129, 204, 0.35);
     }
 
     .empty-state {
       text-align: center;
-      padding: 56px 28px;
+      padding: 52px 24px;
       color: var(--subtext);
       font-size: 14px;
       line-height: 1.5;
     }
 
-    /* FAB */
     .fab-btn {
       position: fixed;
       right: max(20px, calc(50% - 220px));
@@ -419,9 +517,9 @@
       height: 54px;
       border-radius: 50%;
       border: none;
-      background: linear-gradient(145deg, #37bbfe, #1d96d4);
+      background: linear-gradient(155deg, #43a5f5, #2481cc);
       color: #fff;
-      box-shadow: 0 10px 24px rgba(34, 158, 217, 0.4);
+      box-shadow: 0 12px 24px rgba(36, 129, 204, 0.36), 0 2px 0 rgba(255, 255, 255, 0.45) inset, 0 -3px 0 rgba(16, 76, 126, 0.5) inset;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -429,7 +527,7 @@
       z-index: 25;
     }
 
-    /* ==================== SETTINGS (EXACT SCREENSHOT LAYOUT) ==================== */
+    /* ==================== SETTINGS ==================== */
     .settings-header {
       padding: 12px 16px 4px;
       display: flex;
@@ -443,7 +541,7 @@
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--divider);
-      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+      box-shadow: var(--shadow-3d);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -456,7 +554,7 @@
       border-radius: 20px;
       background: var(--surface);
       border: 1px solid var(--divider);
-      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+      box-shadow: var(--shadow-3d);
       display: flex;
       align-items: center;
       padding: 0 6px;
@@ -494,7 +592,7 @@
       width: 92px;
       height: 92px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2aabee, #1677b5);
+      background: linear-gradient(155deg, #43a5f5, #2481cc);
       color: #fff;
       font-size: 32px;
       font-weight: 700;
@@ -502,7 +600,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      box-shadow: var(--shadow-3d);
     }
 
     .settings-avatar img {
@@ -518,13 +616,14 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: #2aabee;
+      background: linear-gradient(155deg, #43a5f5, #2481cc);
       border: 2.5px solid var(--bg);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     }
 
     .settings-name {
@@ -541,9 +640,10 @@
     .settings-card {
       margin: 0 14px;
       background: var(--surface);
+      border: 1px solid var(--divider);
       border-radius: 22px;
       padding: 6px 0;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-3d);
     }
 
     .setting-row {
@@ -552,11 +652,12 @@
       gap: 14px;
       padding: 11px 16px;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: transform 0.14s ease, background 0.15s ease;
     }
 
     .setting-row:active {
-      background: rgba(120, 120, 128, 0.08);
+      transform: translateX(3px);
+      background: rgba(51, 144, 236, 0.06);
     }
 
     .s-icon-3d {
@@ -568,7 +669,7 @@
       justify-content: center;
       color: #fff;
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.14), inset 0 1px 1px rgba(255,255,255,0.5);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 -2px 0 rgba(0, 0, 0, 0.25) inset;
     }
 
     .s-text {
@@ -592,7 +693,7 @@
 
     /* ==================== PROFILE TAB ==================== */
     .profile-banner {
-      background: linear-gradient(160deg, #2aabee 0%, #1a7bb9 100%);
+      background: linear-gradient(160deg, #43a5f5 0%, #2481cc 100%);
       color: #fff;
       padding: 28px 20px 24px;
       border-bottom-left-radius: 28px;
@@ -601,7 +702,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(34, 158, 217, 0.25);
+      box-shadow: 0 14px 28px rgba(36, 129, 204, 0.28), 0 -4px 0 rgba(16, 76, 126, 0.45) inset;
     }
 
     .profile-actions-row {
@@ -613,6 +714,7 @@
 
     .p-action-box {
       background: var(--surface);
+      border: 1px solid var(--divider);
       border-radius: 16px;
       padding: 12px 8px;
       display: flex;
@@ -622,11 +724,11 @@
       font-size: 12.5px;
       font-weight: 600;
       color: var(--accent-dark);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-3d);
       cursor: pointer;
     }
 
-    /* ==================== LIQUID GLASS BOTTOM NAV ==================== */
+    /* ==================== BOTTOM NAV ==================== */
     .bottom-nav-wrap {
       position: fixed;
       bottom: 12px;
@@ -641,10 +743,10 @@
       height: 66px;
       border-radius: 33px;
       background: var(--glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      box-shadow: var(--shadow-3d);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 5px;
@@ -664,13 +766,15 @@
       font-weight: 500;
       cursor: pointer;
       position: relative;
-      transition: background 0.2s, color 0.2s;
+      text-shadow: var(--text-3d-sm);
+      transition: background 0.2s, color 0.2s, transform 0.14s;
     }
 
     .nav-item.active {
-      background: rgba(42, 171, 238, 0.14);
+      background: rgba(51, 144, 236, 0.15);
       color: var(--accent-dark);
       font-weight: 600;
+      transform: translateY(-1px);
     }
 
     .nav-badge {
@@ -690,7 +794,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: #2aabee;
+      background: var(--accent);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -706,7 +810,7 @@
       object-fit: cover;
     }
 
-    /* ==================== CHAT ROOM OVERLAY ==================== */
+    /* ==================== 3D CHAT ROOM ==================== */
     #chat-room {
       position: absolute;
       inset: 0;
@@ -714,6 +818,7 @@
       background: var(--chat-bg);
       display: none;
       flex-direction: column;
+      perspective: 1100px;
     }
 
     #chat-room.open {
@@ -729,6 +834,8 @@
       align-items: center;
       gap: 10px;
       border-bottom: 1px solid var(--divider);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      z-index: 5;
     }
 
     .back-btn {
@@ -742,38 +849,57 @@
       align-items: center;
       gap: 4px;
       padding: 6px 4px;
+      text-shadow: var(--text-3d-sm);
     }
 
     .messages-area {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 12px;
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      transform-style: preserve-3d;
     }
 
-    .msg-bubble {
+    .msg-bubble-3d {
       max-width: 78%;
-      padding: 8px 12px 6px;
-      border-radius: 16px;
+      padding: 9px 13px 7px;
+      border-radius: 17px;
       font-size: 15px;
-      line-height: 1.38;
+      line-height: 1.4;
       position: relative;
       word-wrap: break-word;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out, box-shadow 0.14s ease;
     }
 
-    .msg-bubble.in {
+    .msg-bubble-3d.in {
       align-self: flex-start;
       background: var(--msg-in);
-      border-bottom-left-radius: 4px;
+      border-bottom-left-radius: 5px;
+      box-shadow: 0 7px 16px rgba(24, 34, 45, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 -3px 0 rgba(24, 34, 45, 0.09) inset;
     }
 
-    .msg-bubble.out {
+    .msg-bubble-3d.out {
       align-self: flex-end;
       background: var(--msg-out);
-      border-bottom-right-radius: 4px;
+      border-bottom-right-radius: 5px;
+      box-shadow: 0 7px 16px rgba(36, 129, 204, 0.14), 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 -3px 0 rgba(76, 124, 56, 0.18) inset;
+    }
+
+    body.dark .msg-bubble-3d.in {
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 -3px 0 rgba(0, 0, 0, 0.45) inset;
+    }
+
+    body.dark .msg-bubble-3d.out {
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 -3px 0 rgba(12, 28, 46, 0.65) inset;
+    }
+
+    .msg-content-3d {
+      display: inline;
+      transform: translateZ(10px);
+      text-shadow: var(--text-3d-sm);
     }
 
     .msg-time {
@@ -782,6 +908,7 @@
       float: right;
       margin-left: 8px;
       margin-top: 4px;
+      text-shadow: none;
     }
 
     .composer-bar {
@@ -803,6 +930,7 @@
       padding: 0 14px;
       font-size: 15px;
       outline: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) inset;
     }
 
     .send-btn {
@@ -810,13 +938,14 @@
       height: 40px;
       border-radius: 50%;
       border: none;
-      background: var(--accent);
+      background: linear-gradient(155deg, #43a5f5, #2481cc);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(36, 129, 204, 0.32), 0 1px 0 rgba(255, 255, 255, 0.45) inset;
     }
 
     /* Modal */
@@ -824,7 +953,7 @@
       position: absolute;
       inset: 0;
       z-index: 90;
-      background: rgba(0,0,0,0.45);
+      background: rgba(0, 0, 0, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
@@ -841,53 +970,105 @@
       background: var(--surface);
       border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+      box-shadow: var(--shadow-3d);
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- ==================== 3D REGISTRATION ==================== -->
+    <!-- ==================== TELEGRAM REGISTRATION ==================== -->
     <section id="auth-screen">
-      <div class="plane-stage" id="planeStage">
-        <div class="plane-orb">
-          <svg width="54" height="54" viewBox="0 0 24 24" fill="white">
+      <div class="plane-stage-3d" id="planeStage">
+        <div class="plane-badge-3d">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="white">
             <path d="M21.9 3.6c.3-.9-.5-1.7-1.4-1.4L2.4 9.3c-1 .4-.9 1.8.1 2.1l4.6 1.4 1.8 5.5c.3.9 1.4 1.1 2 .4l2.6-2.9 4.8 3.5c.8.6 1.9.1 2.1-.8l1.5-14.9zM8.7 12.1l9.4-5.9-7.6 7.3-.3 3.2-1.5-4.6z"/>
           </svg>
         </div>
       </div>
 
       <div class="auth-card-3d" id="authCard">
-        <h1 class="auth-title">Telegram</h1>
-        <p class="auth-sub">Создайте реальный аккаунт для общения по сети в реальном времени</p>
+        <!-- Step 1: Country & Phone -->
+        <div class="auth-step active" id="authStepPhone">
+          <h1 class="auth-title t3d-title">Ваш телефон</h1>
+          <p class="auth-sub t3d-text">Выберите страну и введите номер телефона для входа в Telegram.</p>
 
-        <div class="avatar-picker-wrap">
-          <label class="avatar-upload-circle" for="regAvatarInput" id="regAvatarPreview">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-              <circle cx="12" cy="13" r="4"/>
-            </svg>
-          </label>
-          <input type="file" id="regAvatarInput" accept="image/*" hidden />
-          <span style="font-size:12px;color:var(--subtext);margin-top:6px;">Нажмите, чтобы выбрать фото</span>
+          <div class="field-group">
+            <label class="field-label">Страна</label>
+            <select class="tg-select" id="regCountry">
+              <option value="+7" selected>Россия (+7)</option>
+              <option value="+375">Беларусь (+375)</option>
+              <option value="+7">Казахстан (+7)</option>
+              <option value="+380">Украина (+380)</option>
+              <option value="+998">Узбекистан (+998)</option>
+              <option value="+996">Кыргызстан (+996)</option>
+              <option value="+374">Армения (+374)</option>
+              <option value="+995">Грузия (+995)</option>
+              <option value="+1">США / Канада (+1)</option>
+              <option value="+49">Германия (+49)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Номер телефона</label>
+            <div class="phone-row">
+              <input class="tg-input" id="regDialCode" type="text" value="+7" maxlength="6" />
+              <input class="tg-input" id="regPhoneNumber" type="tel" placeholder="999 000-00-00" maxlength="20" />
+            </div>
+          </div>
+
+          <button class="btn-3d" id="sendCodeBtn">Продолжить</button>
         </div>
 
-        <div class="field-group">
-          <label class="field-label">Ваше имя</label>
-          <input class="tg-input" id="regName" type="text" placeholder="Например: Zeddov" maxlength="32" />
+        <!-- Step 2: 5-Digit Code -->
+        <div class="auth-step" id="authStepCode">
+          <h2 class="auth-title t3d-title" id="codeTargetPhone">+7 999 000-00-00</h2>
+          <p class="auth-sub t3d-text">Мы отправили код подтверждения. Введите 5 цифр ниже.</p>
+
+          <div class="code-hint-box" id="generatedCodeBanner">
+            Код подтверждения: <strong id="generatedCodeValue">00000</strong>
+          </div>
+
+          <div class="code-row" id="codeInputsRow">
+            <input class="code-digit" type="tel" maxlength="1" inputmode="numeric" />
+            <input class="code-digit" type="tel" maxlength="1" inputmode="numeric" />
+            <input class="code-digit" type="tel" maxlength="1" inputmode="numeric" />
+            <input class="code-digit" type="tel" maxlength="1" inputmode="numeric" />
+            <input class="code-digit" type="tel" maxlength="1" inputmode="numeric" />
+          </div>
+
+          <button class="btn-3d" id="verifyCodeBtn">Подтвердить код</button>
+          <button class="btn-link-3d" id="backToPhoneBtn">Изменить номер телефона</button>
         </div>
 
-        <div class="field-group">
-          <label class="field-label">Имя пользователя (@username)</label>
-          <input class="tg-input" id="regUsername" type="text" placeholder="Zeddov" maxlength="24" />
+        <!-- Step 3: Profile Info -->
+        <div class="auth-step" id="authStepProfile">
+          <h2 class="auth-title t3d-title">Данные профиля</h2>
+          <p class="auth-sub t3d-text">Укажите имя, никнейм и при необходимости выберите фото.</p>
+
+          <div class="avatar-picker-wrap">
+            <label class="avatar-upload-circle" for="regAvatarInput" id="regAvatarPreview">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </label>
+            <input type="file" id="regAvatarInput" accept="image/*" hidden />
+            <span class="t3d-text" style="font-size:12px;color:var(--subtext);margin-top:6px;">Выбрать фото</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Имя</label>
+            <input class="tg-input" id="regName" type="text" placeholder="Ваше имя" maxlength="32" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Имя пользователя (@username)</label>
+            <input class="tg-input" id="regUsername" type="text" placeholder="username" maxlength="24" />
+          </div>
+
+          <button class="btn-3d" id="regSubmitBtn">Завершить регистрацию</button>
         </div>
 
-        <div class="field-group">
-          <label class="field-label">Номер телефона</label>
-          <input class="tg-input" id="regPhone" type="tel" placeholder="+7 (999) 000-00-00" maxlength="22" />
-        </div>
-
-        <button class="btn-3d" id="regSubmitBtn">Войти в мессенджер</button>
         <div class="error-banner" id="authError"></div>
       </div>
     </section>
@@ -895,11 +1076,11 @@
     <!-- ==================== TAB 1: CHATS ==================== -->
     <section class="tab-view active" id="tab-chats">
       <div class="top-bar">
-        <div class="brand-title">
+        <div class="brand-title t3d-title">
           Telegram
           <span class="conn-dot offline" id="connDot" title="Статус подключения к серверу"></span>
         </div>
-        <span style="font-size:12px;color:var(--subtext);" id="onlineCountLabel">0 в сети</span>
+        <span class="t3d-text" style="font-size:12px;color:var(--subtext);" id="onlineCountLabel">0 в сети</span>
       </div>
 
       <div class="search-box">
@@ -921,7 +1102,7 @@
     <!-- ==================== TAB 2: CONTACTS ==================== -->
     <section class="tab-view" id="tab-contacts">
       <div class="top-bar">
-        <div class="brand-title">Контакты</div>
+        <div class="brand-title t3d-title">Контакты</div>
       </div>
       <div class="search-box">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -932,7 +1113,7 @@
       <div class="chat-list" id="contactsListContainer"></div>
     </section>
 
-    <!-- ==================== TAB 3: SETTINGS (AS IN SCREENSHOT) ==================== -->
+    <!-- ==================== TAB 3: SETTINGS ==================== -->
     <section class="tab-view" id="tab-settings">
       <div class="settings-header">
         <button class="glass-circle-btn" id="qrOpenBtn" title="QR-код">
@@ -958,7 +1139,7 @@
 
       <div class="settings-hero">
         <div class="settings-avatar-wrap">
-          <div class="settings-avatar" id="settingsAvatar">Z</div>
+          <div class="settings-avatar" id="settingsAvatar">T</div>
           <label class="cam-badge" for="changeAvatarInput" title="Сменить фото">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
@@ -967,107 +1148,107 @@
           </label>
           <input type="file" id="changeAvatarInput" accept="image/*" hidden />
         </div>
-        <div class="settings-name" id="settingsName">Имя</div>
-        <div class="settings-sub" id="settingsSub">+7 000 000-00-00 • @username</div>
+        <div class="settings-name t3d-title" id="settingsName">Имя</div>
+        <div class="settings-sub t3d-text" id="settingsSub">+7 000 000-00-00 • @username</div>
       </div>
 
       <div class="settings-card">
         <div class="setting-row" onclick="openEditProfileModal()">
-          <div class="s-icon-3d" style="background:linear-gradient(145deg,#38bdf8,#0284c7);">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#43a5f5,#0284c7);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>
           </div>
           <div class="s-text">
-            <div class="s-title">Аккаунт</div>
+            <div class="s-title t3d-text">Аккаунт</div>
             <div class="s-desc">Номер, имя пользователя, «О себе»</div>
           </div>
         </div>
 
         <div class="setting-row" onclick="toggleDarkTheme()">
-          <div class="s-icon-3d" style="background:linear-gradient(145deg,#fbbf24,#d97706);">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#fbbf24,#d97706);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
           </div>
           <div class="s-text">
-            <div class="s-title">Настройки чатов</div>
+            <div class="s-title t3d-text">Настройки чатов</div>
             <div class="s-desc">Обои, ночной режим (нажмите для смены), анимации</div>
           </div>
         </div>
 
         <div class="setting-row" onclick="showToast('Двухэтапная аутентификация и шифрование активны')">
-          <div class="s-icon-3d" style="background:linear-gradient(145deg,#4ade80,#16a34a);">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#4ade80,#16a34a);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
           </div>
           <div class="s-text">
-            <div class="s-title">Конфиденциальность</div>
+            <div class="s-title t3d-text">Конфиденциальность</div>
             <div class="s-desc">Время захода, устройства, ключи доступа</div>
           </div>
         </div>
 
         <div class="setting-row" onclick="showToast('Звуковые уведомления о новых сообщениях включены')">
-          <div class="s-icon-3d" style="background:linear-gradient(145deg,#f87171,#dc2626);">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#f87171,#dc2626);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm6-6v-5a6 6 0 0 0-5-5.91V4a1 1 0 0 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
           </div>
           <div class="s-text">
-            <div class="s-title">Уведомления</div>
+            <div class="s-title t3d-text">Уведомления</div>
             <div class="s-desc">Звуки, звонки, счётчик сообщений</div>
           </div>
         </div>
 
         <div class="setting-row" onclick="showToast('WebSocket соединение активно • Кэш оптимизирован')">
-          <div class="s-icon-3d" style="background:linear-gradient(145deg,#60a5fa,#2563eb);">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#60a5fa,#2563eb);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V13h3.93A8 8 0 0 1 13 16.93zM13 11V7.07A8 8 0 0 1 16.93 11H13z"/></svg>
           </div>
           <div class="s-text">
-            <div class="s-title">Данные и память</div>
+            <div class="s-title t3d-text">Данные и память</div>
             <div class="s-desc">Настройки загрузки медиафайлов</div>
           </div>
         </div>
 
         <div class="setting-row" onclick="showToast('Все диалоги отображаются в общем списке')">
-          <div class="s-icon-3d" style="background:linear-gradient(145deg,#38bdf8,#0369a1);">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#38bdf8,#0369a1);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
           </div>
           <div class="s-text">
-            <div class="s-title">Папки с чатами</div>
+            <div class="s-title t3d-text">Папки с чатами</div>
             <div class="s-desc">Сортировка чатов по папкам</div>
           </div>
         </div>
 
-        <div class="setting-row" onclick="showToast('Активный сеанс: Web Browser (Render Cloud)')">
-          <div class="s-icon-3d" style="background:linear-gradient(145deg,#2dd4bf,#0d9488);">
+        <div class="setting-row" onclick="showToast('Активный сеанс: Web Browser')">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#2dd4bf,#0d9488);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v10H4zm-2 12h20v2H2z"/></svg>
           </div>
           <div class="s-text">
-            <div class="s-title">Устройства</div>
+            <div class="s-title t3d-text">Устройства</div>
             <div class="s-desc">Управление активными сеансами</div>
           </div>
         </div>
 
         <div class="setting-row" onclick="showToast('Режим энергосбережения выключен')">
-          <div class="s-icon-3d" style="background:linear-gradient(145deg,#fb923c,#ea580c);">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#fb923c,#ea580c);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1h2v-4h-2V9a2 2 0 0 0-2-2z"/></svg>
           </div>
           <div class="s-text">
-            <div class="s-title">Энергосбережение</div>
+            <div class="s-title t3d-text">Энергосбережение</div>
             <div class="s-desc">Экономия энергии при низком заряде</div>
           </div>
         </div>
 
         <div class="setting-row" onclick="showToast('Текущий язык интерфейса: Русский')">
-          <div class="s-icon-3d" style="background:linear-gradient(145deg,#c084fc,#9333ea);">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#a78bfa,#7c3aed);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.93 9h-3.05a15.3 15.3 0 0 0-1.38-5.02A8.03 8.03 0 0 1 18.93 11zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.81 2h3.05a15.3 15.3 0 0 0 1.38 5.02A8.03 8.03 0 0 1 5.07 16zm3.05-8H5.07a8.03 8.03 0 0 1 4.43-5.02A15.3 15.3 0 0 0 8.12 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.16 5.02A15.3 15.3 0 0 0 15.88 16h3.05a8.03 8.03 0 0 1-4.43 5.02zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
           </div>
           <div class="s-text">
-            <div class="s-title">Язык</div>
+            <div class="s-title t3d-text">Язык</div>
             <div class="s-desc">Русский</div>
           </div>
         </div>
 
         <div class="setting-row" onclick="showToast('Баланс звёзд: 0 ★')">
-          <div class="s-icon-3d" style="background:linear-gradient(145deg,#34d399,#059669);">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#34d399,#059669);">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
           </div>
           <div class="s-text">
-            <div class="s-title">Деньги</div>
+            <div class="s-title t3d-text">Деньги</div>
             <div class="s-desc">Звёзды и внутренний баланс</div>
           </div>
         </div>
@@ -1077,9 +1258,9 @@
     <!-- ==================== TAB 4: PROFILE ==================== -->
     <section class="tab-view" id="tab-profile">
       <div class="profile-banner">
-        <div class="settings-avatar" id="profileAvatar" style="width:96px;height:96px;margin-bottom:12px;border:3px solid rgba(255,255,255,0.4);">Z</div>
-        <h2 style="font-size:22px;font-weight:700;" id="profileName">Имя</h2>
-        <p style="font-size:13.5px;opacity:0.9;margin-top:2px;">в сети</p>
+        <div class="settings-avatar" id="profileAvatar" style="width:96px;height:96px;margin-bottom:12px;border:3px solid rgba(255,255,255,0.45);">T</div>
+        <h2 class="t3d-title" style="font-size:22px;font-weight:700;" id="profileName">Имя</h2>
+        <p class="t3d-text" style="font-size:13.5px;opacity:0.92;margin-top:2px;">в сети</p>
       </div>
 
       <div class="profile-actions-row">
@@ -1087,39 +1268,39 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
           </svg>
-          <span>Задать фото</span>
+          <span class="t3d-text">Задать фото</span>
         </label>
         <div class="p-action-box" onclick="openEditProfileModal()">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
           </svg>
-          <span>Изменить</span>
+          <span class="t3d-text">Изменить</span>
         </div>
         <div class="p-action-box" onclick="openSavedMessages()">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
           </svg>
-          <span>Избранное</span>
+          <span class="t3d-text">Избранное</span>
         </div>
       </div>
 
       <div class="settings-card" style="padding:14px 18px;">
         <div style="margin-bottom:14px;">
-          <div style="font-size:15px;font-weight:500;" id="profilePhoneVal">+7 000 000-00-00</div>
+          <div class="t3d-text" style="font-size:15px;font-weight:500;" id="profilePhoneVal">+7 000 000-00-00</div>
           <div style="font-size:12px;color:var(--subtext);">Телефон</div>
         </div>
         <div style="margin-bottom:14px;">
-          <div style="font-size:15px;font-weight:500;color:var(--accent-dark);" id="profileUserVal">@username</div>
+          <div class="t3d-text" style="font-size:15px;font-weight:500;color:var(--accent-dark);" id="profileUserVal">@username</div>
           <div style="font-size:12px;color:var(--subtext);">Имя пользователя</div>
         </div>
         <div>
-          <div style="font-size:15px;font-weight:500;" id="profileBioVal">Не указано</div>
+          <div class="t3d-text" style="font-size:15px;font-weight:500;" id="profileBioVal">Не указано</div>
           <div style="font-size:12px;color:var(--subtext);">О себе</div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== LIQUID GLASS BOTTOM NAV ==================== -->
+    <!-- ==================== BOTTOM NAV ==================== -->
     <div class="bottom-nav-wrap">
       <nav class="bottom-nav">
         <button class="nav-item active" data-tab="chats">
@@ -1145,13 +1326,13 @@
         </button>
 
         <button class="nav-item" data-tab="profile">
-          <div class="nav-mini-avatar" id="navMiniAvatar">Z</div>
+          <div class="nav-mini-avatar" id="navMiniAvatar">T</div>
           <span>Профиль</span>
         </button>
       </nav>
     </div>
 
-    <!-- ==================== CHAT ROOM ==================== -->
+    <!-- ==================== 3D CHAT ROOM ==================== -->
     <section id="chat-room">
       <div class="room-header">
         <button class="back-btn" id="closeRoomBtn">
@@ -1162,8 +1343,8 @@
         </button>
         <div class="avatar" id="roomAvatar" style="width:40px;height:40px;font-size:15px;">U</div>
         <div style="flex:1;min-width:0;">
-          <div style="font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="roomTitle">Имя</div>
-          <div style="font-size:12px;color:var(--accent-dark);" id="roomStatus">в сети</div>
+          <div class="t3d-title" style="font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="roomTitle">Имя</div>
+          <div class="t3d-text" style="font-size:12px;color:var(--accent-dark);" id="roomStatus">в сети</div>
         </div>
       </div>
 
@@ -1190,10 +1371,12 @@
 
     let currentUser = null;
     let allUsers = [];
-    let chatHistory = {}; // roomId -> array of messages
-    let unreadCounts = {}; // usernameLower -> count
-    let activePeer = null; // user object
+    let chatHistory = {};
+    let unreadCounts = {};
+    let activePeer = null;
     let regAvatarDataUrl = '';
+    let fullPhoneInput = '';
+    let expectedVerifyCode = '';
     let typingTimeout = null;
 
     // 3D Tilt on Auth Card
@@ -1203,10 +1386,77 @@
       const rect = authCard.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
-      authCard.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      authCard.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
     });
     authScreen.addEventListener('mouseleave', () => {
       authCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    // Country dial code sync
+    const countrySelect = document.getElementById('regCountry');
+    const dialCodeInput = document.getElementById('regDialCode');
+    countrySelect.addEventListener('change', () => {
+      dialCodeInput.value = countrySelect.value;
+    });
+
+    function showAuthStep(stepId) {
+      document.querySelectorAll('.auth-step').forEach(s => s.classList.remove('active'));
+      document.getElementById(stepId).classList.add('active');
+      document.getElementById('authError').textContent = '';
+    }
+
+    // Step 1 -> Step 2
+    document.getElementById('sendCodeBtn').addEventListener('click', () => {
+      const code = dialCodeInput.value.trim();
+      const num = document.getElementById('regPhoneNumber').value.trim();
+      if (!code || !num) {
+        document.getElementById('authError').textContent = 'Введите код страны и номер телефона';
+        return;
+      }
+      fullPhoneInput = `${code} ${num}`.trim();
+      expectedVerifyCode = String(Math.floor(10000 + Math.random() * 90000));
+      document.getElementById('codeTargetPhone').textContent = fullPhoneInput;
+      document.getElementById('generatedCodeValue').textContent = expectedVerifyCode;
+
+      const digits = document.querySelectorAll('.code-digit');
+      digits.forEach(d => { d.value = ''; });
+      showAuthStep('authStepCode');
+      digits[0].focus();
+    });
+
+    // Code inputs auto-advance
+    const codeInputs = Array.from(document.querySelectorAll('.code-digit'));
+    codeInputs.forEach((inp, idx) => {
+      inp.addEventListener('input', () => {
+        inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
+        if (inp.value && idx < codeInputs.length - 1) {
+          codeInputs[idx + 1].focus();
+        }
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !inp.value && idx > 0) {
+          codeInputs[idx - 1].focus();
+        }
+      });
+    });
+
+    document.getElementById('backToPhoneBtn').addEventListener('click', () => {
+      showAuthStep('authStepPhone');
+    });
+
+    // Step 2 -> Step 3
+    document.getElementById('verifyCodeBtn').addEventListener('click', () => {
+      const entered = codeInputs.map(d => d.value).join('');
+      if (entered.length < 5) {
+        document.getElementById('authError').textContent = 'Введите все 5 цифр кода';
+        return;
+      }
+      if (entered !== expectedVerifyCode) {
+        document.getElementById('authError').textContent = `Неверный код. Введите ${expectedVerifyCode}`;
+        return;
+      }
+      showAuthStep('authStepProfile');
+      document.getElementById('regName').focus();
     });
 
     // Compress image helper
@@ -1240,7 +1490,6 @@
       });
     });
 
-    // Authenticate with server
     function performAuth(payload, isReconnect = false) {
       socket.emit('auth', { ...payload, isReconnect }, (res) => {
         if (!res || !res.ok) {
@@ -1257,7 +1506,6 @@
       });
     }
 
-    // Auto-login if session saved
     const savedSession = localStorage.getItem('tg_real_session');
     if (savedSession) {
       try {
@@ -1280,16 +1528,20 @@
     document.getElementById('regSubmitBtn').addEventListener('click', () => {
       const name = document.getElementById('regName').value.trim();
       const username = document.getElementById('regUsername').value.trim();
-      const phone = document.getElementById('regPhone').value.trim();
-      if (!name || !username || !phone) {
-        document.getElementById('authError').textContent = 'Заполните имя, @username и телефон';
+      if (!name || !username) {
+        document.getElementById('authError').textContent = 'Заполните имя и @username';
         return;
       }
       document.getElementById('authError').textContent = '';
-      performAuth({ name, username, phone, avatar: regAvatarDataUrl, bio: '' });
+      performAuth({
+        name,
+        username,
+        phone: fullPhoneInput,
+        avatar: regAvatarDataUrl,
+        bio: ''
+      });
     });
 
-    // Avatar change from Settings / Profile
     document.getElementById('changeAvatarInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file || !currentUser) return;
@@ -1305,7 +1557,6 @@
       });
     });
 
-    // Real-time socket events
     socket.on('user_updated', (updatedUser) => {
       const idx = allUsers.findIndex(u => u.username.toLowerCase() === updatedUser.username.toLowerCase());
       if (idx >= 0) allUsers[idx] = updatedUser;
@@ -1368,19 +1619,31 @@
       document.getElementById('profileBioVal').textContent = currentUser.bio || 'Не указано';
     }
 
+    function bind3dCardTilt(container) {
+      container.querySelectorAll('.chat-item').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `translateZ(6px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
     function renderLists() {
       if (!currentUser) return;
       const myKey = currentUser.username.toLowerCase();
       const onlineUsers = allUsers.filter(u => u.online);
       document.getElementById('onlineCountLabel').textContent = `${onlineUsers.length} в сети`;
 
-      // Update total unread badge
       const totalUnread = Object.values(unreadCounts).reduce((a, b) => a + b, 0);
       const badge = document.getElementById('totalUnreadBadge');
       badge.textContent = totalUnread;
       badge.style.display = totalUnread > 0 ? 'inline-block' : 'none';
 
-      // Chats list (all registered users + Saved Messages)
       const qChat = document.getElementById('chatSearchInput').value.trim().toLowerCase();
       const peers = allUsers.filter(u =>
         !qChat || u.name.toLowerCase().includes(qChat) || u.username.toLowerCase().includes(qChat)
@@ -1388,7 +1651,7 @@
 
       const chatContainer = document.getElementById('chatListContainer');
       if (peers.length === 0) {
-        chatContainer.innerHTML = `<div class="empty-state">Пока никого не найдено.<br>Откройте сайт с другого устройства или вкладки и зарегистрируйте второй аккаунт!</div>`;
+        chatContainer.innerHTML = `<div class="empty-state t3d-text">Пока никого не найдено.<br>Откройте сайт на втором устройстве или во вкладке инкогнито и зарегистрируйте второй аккаунт.</div>`;
       } else {
         chatContainer.innerHTML = peers.map(u => {
           const isMe = u.username.toLowerCase() === myKey;
@@ -1404,11 +1667,11 @@
             <div class="chat-item" onclick="openChatWith('${u.username}')">
               <div style="position:relative;">
                 <div class="avatar">${renderAvatarHTML(u)}</div>
-                ${u.online ? '<span class="online-badge" style="right:0;bottom:0;"></span>' : ''}
+                ${u.online ? '<span class="online-badge"></span>' : ''}
               </div>
               <div class="chat-meta">
                 <div class="chat-top-row">
-                  <span class="chat-name">${escapeHtml(displayName)}</span>
+                  <span class="chat-name t3d-text">${escapeHtml(displayName)}</span>
                   <span class="chat-time">${time}</span>
                 </div>
                 <div class="chat-bottom-row">
@@ -1419,9 +1682,9 @@
             </div>
           `;
         }).join('');
+        bind3dCardTilt(chatContainer);
       }
 
-      // Contacts list
       const qCont = document.getElementById('contactSearchInput').value.trim().toLowerCase();
       const contacts = allUsers.filter(u =>
         u.username.toLowerCase() !== myKey &&
@@ -1430,14 +1693,14 @@
 
       const contactsContainer = document.getElementById('contactsListContainer');
       if (contacts.length === 0) {
-        contactsContainer.innerHTML = `<div class="empty-state">Других зарегистрированных пользователей пока нет.<br>Поделитесь ссылкой на ваш Render-сервер с друзьями.</div>`;
+        contactsContainer.innerHTML = `<div class="empty-state t3d-text">Других зарегистрированных пользователей пока нет.<br>Откройте ссылку на другом устройстве, чтобы добавить контакт.</div>`;
       } else {
         contactsContainer.innerHTML = contacts.map(u => `
           <div class="chat-item" onclick="openChatWith('${u.username}')">
             <div class="avatar">${renderAvatarHTML(u)}</div>
             <div class="chat-meta">
               <div class="chat-top-row">
-                <span class="chat-name">${escapeHtml(u.name)}</span>
+                <span class="chat-name t3d-text">${escapeHtml(u.name)}</span>
               </div>
               <div class="chat-bottom-row">
                 <span class="chat-preview" style="color:${u.online ? 'var(--accent-dark)' : 'var(--subtext)'}">
@@ -1447,13 +1710,13 @@
             </div>
           </div>
         `).join('');
+        bind3dCardTilt(contactsContainer);
       }
     }
 
     document.getElementById('chatSearchInput').addEventListener('input', renderLists);
     document.getElementById('contactSearchInput').addEventListener('input', renderLists);
 
-    // Open Chat Room
     window.openChatWith = function(username) {
       const peer = allUsers.find(u => u.username.toLowerCase() === username.toLowerCase());
       if (!peer || !currentUser) return;
@@ -1484,8 +1747,19 @@
       const area = document.getElementById('messagesArea');
       const isOut = currentUser && msg.from.toLowerCase() === currentUser.username.toLowerCase();
       const div = document.createElement('div');
-      div.className = `msg-bubble ${isOut ? 'out' : 'in'}`;
-      div.innerHTML = `${escapeHtml(msg.text)}<span class="msg-time">${msg.time}</span>`;
+      div.className = `msg-bubble-3d ${isOut ? 'out' : 'in'}`;
+      div.innerHTML = `<span class="msg-content-3d">${escapeHtml(msg.text)}</span><span class="msg-time">${msg.time}</span>`;
+
+      div.addEventListener('mousemove', (e) => {
+        const rect = div.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        div.style.transform = `translateZ(14px) rotateY(${px * 12}deg) rotateX(${-py * 12}deg)`;
+      });
+      div.addEventListener('mouseleave', () => {
+        div.style.transform = '';
+      });
+
       area.appendChild(div);
       area.scrollTop = area.scrollHeight;
     }
@@ -1517,7 +1791,6 @@
       socket.emit('send_message', { to: activePeer.username, text });
     });
 
-    // Bottom Navigation
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
@@ -1533,7 +1806,6 @@
       document.getElementById('contactSearchInput').focus();
     });
 
-    // Settings helpers
     window.toggleDarkTheme = function() {
       document.body.classList.toggle('dark');
       showToast(document.body.classList.contains('dark') ? 'Ночной режим включен' : 'Светлая тема включена');
@@ -1543,7 +1815,7 @@
       if (!currentUser) return;
       const modal = document.getElementById('modalBackdrop');
       document.getElementById('modalContent').innerHTML = `
-        <h3 style="font-size:18px;margin-bottom:14px;">Редактировать аккаунт</h3>
+        <h3 class="t3d-title" style="font-size:18px;margin-bottom:14px;">Редактировать аккаунт</h3>
         <div class="field-group">
           <label class="field-label">Имя</label>
           <input class="tg-input" id="editNameInput" value="${escapeHtml(currentUser.name)}" />
@@ -1553,7 +1825,7 @@
           <input class="tg-input" id="editBioInput" value="${escapeHtml(currentUser.bio || '')}" placeholder="Пару слов о себе..." />
         </div>
         <div style="display:flex;gap:10px;margin-top:12px;">
-          <button class="btn-3d" style="background:#9ca3af;box-shadow:none;" onclick="closeModal()">Отмена</button>
+          <button class="btn-3d" style="background:linear-gradient(180deg,#9ca3af,#6b7280);" onclick="closeModal()">Отмена</button>
           <button class="btn-3d" onclick="saveProfileEdits()">Сохранить</button>
         </div>
       `;
@@ -1580,11 +1852,11 @@
       const modal = document.getElementById('modalBackdrop');
       document.getElementById('modalContent').innerHTML = `
         <div style="text-align:center;">
-          <h3 style="font-size:18px;margin-bottom:8px;">QR-код профиля</h3>
-          <div style="width:170px;height:170px;margin:14px auto;border-radius:20px;background:linear-gradient(135deg,#2aabee,#1d8ec7);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:18px;">
+          <h3 class="t3d-title" style="font-size:18px;margin-bottom:8px;">QR-код профиля</h3>
+          <div style="width:170px;height:170px;margin:14px auto;border-radius:22px;background:linear-gradient(155deg,#43a5f5,#2481cc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:18px;box-shadow:var(--shadow-3d);">
             @${escapeHtml(currentUser.username)}
           </div>
-          <p style="font-size:13px;color:var(--subtext);margin-bottom:14px;">Поделитесь этим @username, чтобы вас нашли в поиске</p>
+          <p class="t3d-text" style="font-size:13px;color:var(--subtext);margin-bottom:14px;">Поделитесь этим @username, чтобы вас нашли в поиске</p>
           <button class="btn-3d" onclick="closeModal()">Готово</button>
         </div>
       `;
@@ -1605,7 +1877,7 @@
       if (!toast) {
         toast = document.createElement('div');
         toast.id = 'tgToast';
-        toast.style.cssText = 'position:fixed;top:18px;left:50%;transform:translateX(-50%);background:rgba(17,24,39,0.9);color:#fff;padding:10px 18px;border-radius:16px;font-size:13px;z-index:200;transition:opacity 0.25s;pointer-events:none;max-width:90%;text-align:center;';
+        toast.style.cssText = 'position:fixed;top:18px;left:50%;transform:translateX(-50%);background:rgba(24,34,45,0.92);color:#fff;padding:10px 18px;border-radius:16px;font-size:13px;z-index:200;transition:opacity 0.25s;pointer-events:none;max-width:90%;text-align:center;';
         document.body.appendChild(toast);
       }
       toast.textContent = text;
