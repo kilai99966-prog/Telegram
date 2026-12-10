@@ -9,8 +9,8 @@
     :root {
       --bg: #eff2f5;
       --surface: #ffffff;
-      --glass: rgba(255, 255, 255, 0.86);
-      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.94);
       --text: #18222d;
       --subtext: #6c7883;
       --accent: #3390ec;
@@ -20,14 +20,14 @@
       --msg-in: #ffffff;
       --chat-bg: #d9e5cf;
       --shadow-3d: 0 8px 20px rgba(24, 34, 45, 0.09), 0 2px 0 rgba(255, 255, 255, 0.85) inset, 0 -2px 0 rgba(24, 34, 45, 0.07) inset;
-      --text-3d: 0 2px 0 rgba(255, 255, 255, 0.75), 0 4px 10px rgba(24, 34, 45, 0.14);
-      --text-3d-sm: 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 5px rgba(24, 34, 45, 0.12);
+      --text-3d: 0 2px 0 rgba(255, 255, 255, 0.78), 0 4px 10px rgba(24, 34, 45, 0.14);
+      --text-3d-sm: 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 5px rgba(24, 34, 45, 0.12);
     }
 
     body.dark {
       --bg: #0e1621;
       --surface: #17212b;
-      --glass: rgba(23, 33, 43, 0.88);
+      --glass: rgba(23, 33, 43, 0.9);
       --glass-border: rgba(255, 255, 255, 0.08);
       --text: #f5f9fc;
       --subtext: #7f91a4;
@@ -56,22 +56,16 @@
       color: var(--text);
     }
 
-    /* Объемный 3D-текст для заголовков и текстовых элементов */
     .t3d-title {
       transform-style: preserve-3d;
       text-shadow: var(--text-3d);
-      transition: transform 0.18s ease-out;
+      transition: transform 0.16s ease-out;
     }
 
     .t3d-text {
       transform-style: preserve-3d;
       text-shadow: var(--text-3d-sm);
-      transition: transform 0.18s ease-out;
-    }
-
-    .tilt-3d {
-      transform-style: preserve-3d;
-      transition: transform 0.16s ease-out, box-shadow 0.18s ease;
+      transition: transform 0.16s ease-out;
     }
 
     .app-shell {
@@ -87,7 +81,6 @@
       box-shadow: 0 0 48px rgba(0, 0, 0, 0.12);
     }
 
-    /* ==================== TELEGRAM REGISTRATION ==================== */
     #auth-screen {
       position: absolute;
       inset: 0;
@@ -107,8 +100,8 @@
     }
 
     .plane-stage-3d {
-      width: 96px;
-      height: 96px;
+      width: 94px;
+      height: 94px;
       margin-bottom: 16px;
       transform-style: preserve-3d;
       animation: planeFloat3d 3.8s ease-in-out infinite;
@@ -148,13 +141,8 @@
       transition: transform 0.16s ease-out;
     }
 
-    .auth-step {
-      display: none;
-    }
-
-    .auth-step.active {
-      display: block;
-    }
+    .auth-step { display: none; }
+    .auth-step.active { display: block; }
 
     .auth-title {
       font-size: 23px;
@@ -171,9 +159,7 @@
       margin-bottom: 20px;
     }
 
-    .field-group {
-      margin-bottom: 13px;
-    }
+    .field-group { margin-bottom: 13px; }
 
     .field-label {
       display: block;
@@ -196,11 +182,6 @@
       font-size: 15px;
       outline: none;
       box-shadow: 0 3px 8px rgba(24, 34, 45, 0.05), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    body.dark .tg-input, body.dark .tg-select {
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
     }
 
     .tg-input:focus, .tg-select:focus {
@@ -234,9 +215,7 @@
       box-shadow: var(--shadow-3d);
     }
 
-    .code-digit:focus {
-      border-color: var(--accent);
-    }
+    .code-digit:focus { border-color: var(--accent); }
 
     .code-hint-box {
       background: rgba(51, 144, 236, 0.1);
@@ -261,14 +240,11 @@
       cursor: pointer;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
       box-shadow: 0 8px 18px rgba(36, 129, 204, 0.3), 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 -3px 0 rgba(16, 76, 126, 0.5) inset;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      transition: transform 0.12s ease;
       margin-top: 6px;
     }
 
-    .btn-3d:active {
-      transform: translateY(2px) scale(0.99);
-      box-shadow: 0 3px 8px rgba(36, 129, 204, 0.22);
-    }
+    .btn-3d:active { transform: translateY(2px) scale(0.99); }
 
     .btn-link-3d {
       width: 100%;
@@ -303,11 +279,7 @@
       box-shadow: var(--shadow-3d);
     }
 
-    .avatar-upload-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .avatar-upload-circle img { width: 100%; height: 100%; object-fit: cover; }
 
     .error-banner {
       color: #e11d48;
@@ -317,7 +289,6 @@
       min-height: 18px;
     }
 
-    /* ==================== MAIN TABS ==================== */
     .tab-view {
       flex: 1;
       display: none;
@@ -327,9 +298,7 @@
       perspective: 1000px;
     }
 
-    .tab-view.active {
-      display: flex;
-    }
+    .tab-view.active { display: flex; }
 
     .top-bar {
       padding: 14px 16px 10px;
@@ -386,7 +355,6 @@
       color: var(--text);
     }
 
-    /* Chat & Contact Items in 3D */
     .chat-list {
       display: flex;
       flex-direction: column;
@@ -405,12 +373,10 @@
       box-shadow: var(--shadow-3d);
       cursor: pointer;
       transform-style: preserve-3d;
-      transition: transform 0.15s ease-out, box-shadow 0.15s ease;
+      transition: transform 0.15s ease-out;
     }
 
-    .chat-item:active {
-      transform: translateY(2px) scale(0.99);
-    }
+    .chat-item:active { transform: translateY(2px) scale(0.99); }
 
     .avatar {
       width: 50px;
@@ -428,11 +394,7 @@
       box-shadow: 0 6px 14px rgba(36, 129, 204, 0.25), 0 1px 0 rgba(255, 255, 255, 0.45) inset;
     }
 
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .online-badge {
       position: absolute;
@@ -466,10 +428,7 @@
       text-overflow: ellipsis;
     }
 
-    .chat-time {
-      font-size: 12px;
-      color: var(--subtext);
-    }
+    .chat-time { font-size: 12px; color: var(--subtext); }
 
     .chat-bottom-row {
       display: flex;
@@ -503,7 +462,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 52px 24px;
+      padding: 44px 20px;
       color: var(--subtext);
       font-size: 14px;
       line-height: 1.5;
@@ -527,12 +486,28 @@
       z-index: 25;
     }
 
-    /* ==================== SETTINGS ==================== */
-    .settings-header {
-      padding: 12px 16px 4px;
+    #new-msg-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 55;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding-bottom: 84px;
+    }
+
+    #new-msg-screen.open { display: flex; }
+
+    .nm-header {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: var(--bg);
+      padding: 12px 14px 10px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
     }
 
     .glass-circle-btn {
@@ -547,6 +522,7 @@
       justify-content: center;
       color: var(--text);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .glass-pill-actions {
@@ -572,6 +548,74 @@
       justify-content: center;
       cursor: pointer;
       border-radius: 50%;
+    }
+
+    .nm-card {
+      margin: 6px 14px 10px;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 20px;
+      box-shadow: var(--shadow-3d);
+      overflow: hidden;
+    }
+
+    .nm-action-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .nm-action-row + .nm-action-row { border-top: 1px solid var(--divider); }
+    .nm-action-row:active { background: rgba(51, 144, 236, 0.08); }
+
+    .nm-sort-header {
+      padding: 12px 16px 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .nm-contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .nm-contact-row:active { background: rgba(51, 144, 236, 0.08); }
+
+    .nm-add-contact-fab {
+      position: fixed;
+      right: max(20px, calc(50% - 220px));
+      bottom: 24px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(155deg, #43a5f5, #2481cc);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(36, 129, 204, 0.36), 0 2px 0 rgba(255, 255, 255, 0.45) inset, 0 -3px 0 rgba(16, 76, 126, 0.5) inset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 65;
+    }
+
+    .settings-header {
+      padding: 12px 16px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .settings-hero {
@@ -603,11 +647,7 @@
       box-shadow: var(--shadow-3d);
     }
 
-    .settings-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .settings-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .cam-badge {
       position: absolute;
@@ -623,19 +663,10 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     }
 
-    .settings-name {
-      font-size: 21px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .settings-sub {
-      font-size: 14px;
-      color: var(--subtext);
-    }
+    .settings-name { font-size: 21px; font-weight: 700; margin-bottom: 3px; }
+    .settings-sub { font-size: 14px; color: var(--subtext); }
 
     .settings-card {
       margin: 0 14px;
@@ -672,26 +703,10 @@
       box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 -2px 0 rgba(0, 0, 0, 0.25) inset;
     }
 
-    .s-text {
-      flex: 1;
-      min-width: 0;
-    }
+    .s-text { flex: 1; min-width: 0; }
+    .s-title { font-size: 16px; font-weight: 500; margin-bottom: 2px; }
+    .s-desc { font-size: 12.5px; color: var(--subtext); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .s-title {
-      font-size: 16px;
-      font-weight: 500;
-      margin-bottom: 2px;
-    }
-
-    .s-desc {
-      font-size: 12.5px;
-      color: var(--subtext);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* ==================== PROFILE TAB ==================== */
     .profile-banner {
       background: linear-gradient(160deg, #43a5f5 0%, #2481cc 100%);
       color: #fff;
@@ -728,7 +743,6 @@
       cursor: pointer;
     }
 
-    /* ==================== BOTTOM NAV ==================== */
     .bottom-nav-wrap {
       position: fixed;
       bottom: 12px;
@@ -804,26 +818,19 @@
       overflow: hidden;
     }
 
-    .nav-mini-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .nav-mini-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* ==================== 3D CHAT ROOM ==================== */
     #chat-room {
       position: absolute;
       inset: 0;
-      z-index: 60;
+      z-index: 70;
       background: var(--chat-bg);
       display: none;
       flex-direction: column;
       perspective: 1100px;
     }
 
-    #chat-room.open {
-      display: flex;
-    }
+    #chat-room.open { display: flex; }
 
     .room-header {
       background: var(--glass);
@@ -871,7 +878,7 @@
       position: relative;
       word-wrap: break-word;
       transform-style: preserve-3d;
-      transition: transform 0.14s ease-out, box-shadow 0.14s ease;
+      transition: transform 0.14s ease-out;
     }
 
     .msg-bubble-3d.in {
@@ -894,6 +901,14 @@
 
     body.dark .msg-bubble-3d.out {
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 -3px 0 rgba(12, 28, 46, 0.65) inset;
+    }
+
+    .msg-sender-tag {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 2px;
     }
 
     .msg-content-3d {
@@ -948,35 +963,42 @@
       box-shadow: 0 6px 14px rgba(36, 129, 204, 0.32), 0 1px 0 rgba(255, 255, 255, 0.45) inset;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: absolute;
       inset: 0;
-      z-index: 90;
-      background: rgba(0, 0, 0, 0.45);
+      z-index: 95;
+      background: rgba(0, 0, 0, 0.48);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 360px;
+      max-width: 370px;
+      max-height: 82dvh;
+      overflow-y: auto;
       background: var(--surface);
       border-radius: 24px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-3d);
+    }
+
+    .member-check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--divider);
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- ==================== TELEGRAM REGISTRATION ==================== -->
     <section id="auth-screen">
       <div class="plane-stage-3d" id="planeStage">
         <div class="plane-badge-3d">
@@ -987,7 +1009,6 @@
       </div>
 
       <div class="auth-card-3d" id="authCard">
-        <!-- Step 1: Country & Phone -->
         <div class="auth-step active" id="authStepPhone">
           <h1 class="auth-title t3d-title">Ваш телефон</h1>
           <p class="auth-sub t3d-text">Выберите страну и введите номер телефона для входа в Telegram.</p>
@@ -1019,12 +1040,11 @@
           <button class="btn-3d" id="sendCodeBtn">Продолжить</button>
         </div>
 
-        <!-- Step 2: 5-Digit Code -->
         <div class="auth-step" id="authStepCode">
           <h2 class="auth-title t3d-title" id="codeTargetPhone">+7 999 000-00-00</h2>
           <p class="auth-sub t3d-text">Мы отправили код подтверждения. Введите 5 цифр ниже.</p>
 
-          <div class="code-hint-box" id="generatedCodeBanner">
+          <div class="code-hint-box">
             Код подтверждения: <strong id="generatedCodeValue">00000</strong>
           </div>
 
@@ -1040,7 +1060,6 @@
           <button class="btn-link-3d" id="backToPhoneBtn">Изменить номер телефона</button>
         </div>
 
-        <!-- Step 3: Profile Info -->
         <div class="auth-step" id="authStepProfile">
           <h2 class="auth-title t3d-title">Данные профиля</h2>
           <p class="auth-sub t3d-text">Укажите имя, никнейм и при необходимости выберите фото.</p>
@@ -1073,7 +1092,6 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 1: CHATS ==================== -->
     <section class="tab-view active" id="tab-chats">
       <div class="top-bar">
         <div class="brand-title t3d-title">
@@ -1087,19 +1105,18 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <input type="text" id="chatSearchInput" placeholder="Поиск чатов и людей по @username" />
+        <input type="text" id="chatSearchInput" placeholder="Поиск чатов, групп, каналов и людей" />
       </div>
 
       <div class="chat-list" id="chatListContainer"></div>
 
-      <button class="fab-btn" id="newChatFab" title="Найти пользователя">
+      <button class="fab-btn" id="openNewMsgBtn" title="Новое сообщение">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
         </svg>
       </button>
     </section>
 
-    <!-- ==================== TAB 2: CONTACTS ==================== -->
     <section class="tab-view" id="tab-contacts">
       <div class="top-bar">
         <div class="brand-title t3d-title">Контакты</div>
@@ -1113,7 +1130,6 @@
       <div class="chat-list" id="contactsListContainer"></div>
     </section>
 
-    <!-- ==================== TAB 3: SETTINGS ==================== -->
     <section class="tab-view" id="tab-settings">
       <div class="settings-header">
         <button class="glass-circle-btn" id="qrOpenBtn" title="QR-код">
@@ -1255,7 +1271,6 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: PROFILE ==================== -->
     <section class="tab-view" id="tab-profile">
       <div class="profile-banner">
         <div class="settings-avatar" id="profileAvatar" style="width:96px;height:96px;margin-bottom:12px;border:3px solid rgba(255,255,255,0.45);">T</div>
@@ -1300,7 +1315,72 @@
       </div>
     </section>
 
-    <!-- ==================== BOTTOM NAV ==================== -->
+    <section id="new-msg-screen">
+      <div class="nm-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="glass-circle-btn" id="closeNewMsgBtn" title="Назад">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+          <span class="t3d-title" style="font-size:19px;font-weight:700;">Новое сообщение</span>
+        </div>
+
+        <div class="glass-pill-actions">
+          <button id="nmSearchToggleBtn" title="Поиск контакта">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+          <button id="nmSortCycleBtn" title="Сортировка">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="10" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="nmSearchWrap" style="display:none;padding:0 14px 8px;">
+        <input class="tg-input" id="nmSearchInput" type="text" placeholder="Поиск по имени или @username..." />
+      </div>
+
+      <div class="nm-card">
+        <div class="nm-action-row" onclick="openCreateRoomModal('group')">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#43a5f5,#2481cc);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+          </div>
+          <span class="t3d-text" style="font-size:16px;font-weight:500;">Создать группу</span>
+        </div>
+
+        <div class="nm-action-row" onclick="openCreateRoomModal('channel')">
+          <div class="s-icon-3d" style="background:linear-gradient(155deg,#4ade80,#16a34a);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.96.72-2.2 1.65-3.19 2.38.4.54.8 1.08 1.19 1.61.99-.73 2.23-1.67 3.2-2.39zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1l5 3V6L5 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/>
+            </svg>
+          </div>
+          <span class="t3d-text" style="font-size:16px;font-weight:500;">Создать канал</span>
+        </div>
+      </div>
+
+      <div class="nm-card" style="padding-bottom:6px;">
+        <div class="nm-sort-header" id="nmSortLabelRow">
+          <span class="t3d-text" id="nmSortLabel">Сортировка по времени захода</span>
+          <span style="font-size:12px;">⇅</span>
+        </div>
+        <div id="nmContactsList"></div>
+      </div>
+
+      <button class="nm-add-contact-fab" id="nmAddContactBtn" title="Добавить контакт">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="8.5" cy="7" r="4"/>
+          <line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/>
+        </svg>
+      </button>
+    </section>
+
     <div class="bottom-nav-wrap">
       <nav class="bottom-nav">
         <button class="nav-item active" data-tab="chats">
@@ -1332,7 +1412,6 @@
       </nav>
     </div>
 
-    <!-- ==================== 3D CHAT ROOM ==================== -->
     <section id="chat-room">
       <div class="room-header">
         <button class="back-btn" id="closeRoomBtn">
@@ -1360,7 +1439,6 @@
       </form>
     </section>
 
-    <!-- ==================== EDIT PROFILE / QR MODAL ==================== -->
     <div class="modal-backdrop" id="modalBackdrop">
       <div class="modal-box" id="modalContent"></div>
     </div>
@@ -1371,15 +1449,16 @@
 
     let currentUser = null;
     let allUsers = [];
+    let allRooms = [];
     let chatHistory = {};
     let unreadCounts = {};
-    let activePeer = null;
+    let activeTarget = null;
     let regAvatarDataUrl = '';
     let fullPhoneInput = '';
     let expectedVerifyCode = '';
+    let sortByLastSeen = true;
     let typingTimeout = null;
 
-    // 3D Tilt on Auth Card
     const authScreen = document.getElementById('auth-screen');
     const authCard = document.getElementById('authCard');
     authScreen.addEventListener('mousemove', (e) => {
@@ -1392,7 +1471,6 @@
       authCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
     });
 
-    // Country dial code sync
     const countrySelect = document.getElementById('regCountry');
     const dialCodeInput = document.getElementById('regDialCode');
     countrySelect.addEventListener('change', () => {
@@ -1405,7 +1483,6 @@
       document.getElementById('authError').textContent = '';
     }
 
-    // Step 1 -> Step 2
     document.getElementById('sendCodeBtn').addEventListener('click', () => {
       const code = dialCodeInput.value.trim();
       const num = document.getElementById('regPhoneNumber').value.trim();
@@ -1424,27 +1501,19 @@
       digits[0].focus();
     });
 
-    // Code inputs auto-advance
     const codeInputs = Array.from(document.querySelectorAll('.code-digit'));
     codeInputs.forEach((inp, idx) => {
       inp.addEventListener('input', () => {
         inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
-        if (inp.value && idx < codeInputs.length - 1) {
-          codeInputs[idx + 1].focus();
-        }
+        if (inp.value && idx < codeInputs.length - 1) codeInputs[idx + 1].focus();
       });
       inp.addEventListener('keydown', (e) => {
-        if (e.key === 'Backspace' && !inp.value && idx > 0) {
-          codeInputs[idx - 1].focus();
-        }
+        if (e.key === 'Backspace' && !inp.value && idx > 0) codeInputs[idx - 1].focus();
       });
     });
 
-    document.getElementById('backToPhoneBtn').addEventListener('click', () => {
-      showAuthStep('authStepPhone');
-    });
+    document.getElementById('backToPhoneBtn').addEventListener('click', () => showAuthStep('authStepPhone'));
 
-    // Step 2 -> Step 3
     document.getElementById('verifyCodeBtn').addEventListener('click', () => {
       const entered = codeInputs.map(d => d.value).join('');
       if (entered.length < 5) {
@@ -1459,7 +1528,6 @@
       document.getElementById('regName').focus();
     });
 
-    // Compress image helper
     function fileToAvatarBase64(file, cb) {
       const reader = new FileReader();
       reader.onload = (ev) => {
@@ -1498,11 +1566,12 @@
         }
         currentUser = res.profile;
         allUsers = res.users || [];
+        allRooms = res.rooms || [];
         chatHistory = res.history || {};
         localStorage.setItem('tg_real_session', JSON.stringify(currentUser));
         document.getElementById('auth-screen').style.display = 'none';
         renderUserUI();
-        renderLists();
+        renderAllLists();
       });
     }
 
@@ -1533,13 +1602,7 @@
         return;
       }
       document.getElementById('authError').textContent = '';
-      performAuth({
-        name,
-        username,
-        phone: fullPhoneInput,
-        avatar: regAvatarDataUrl,
-        bio: ''
-      });
+      performAuth({ name, username, phone: fullPhoneInput, avatar: regAvatarDataUrl, bio: '' });
     });
 
     document.getElementById('changeAvatarInput').addEventListener('change', (e) => {
@@ -1562,12 +1625,20 @@
       if (idx >= 0) allUsers[idx] = updatedUser;
       else allUsers.push(updatedUser);
 
-      if (activePeer && activePeer.username.toLowerCase() === updatedUser.username.toLowerCase()) {
-        activePeer = updatedUser;
+      if (activeTarget?.kind === 'user' && activeTarget.data.username.toLowerCase() === updatedUser.username.toLowerCase()) {
+        activeTarget.data = updatedUser;
         document.getElementById('roomTitle').textContent = updatedUser.name;
         document.getElementById('roomStatus').textContent = updatedUser.online ? 'в сети' : updatedUser.lastSeen;
       }
-      renderLists();
+      renderAllLists();
+    });
+
+    socket.on('room_created', (room) => {
+      if (!allRooms.some(r => r.id === room.id)) {
+        allRooms.unshift(room);
+      }
+      if (!chatHistory[room.id]) chatHistory[room.id] = room.messages || [];
+      renderAllLists();
     });
 
     socket.on('new_message', ({ roomId, msg }) => {
@@ -1575,27 +1646,37 @@
       chatHistory[roomId].push(msg);
 
       const isFromMe = currentUser && msg.from.toLowerCase() === currentUser.username.toLowerCase();
-      const peerUsername = isFromMe ? msg.to : msg.from;
-      const peerKey = peerUsername.toLowerCase();
+      let badgeKey = '';
 
-      if (activePeer && activePeer.username.toLowerCase() === peerKey) {
+      if (roomId.startsWith('dm__')) {
+        const peerUsername = isFromMe ? msg.to : msg.from;
+        badgeKey = 'u_' + peerUsername.toLowerCase();
+      } else {
+        badgeKey = 'r_' + roomId;
+      }
+
+      const isCurrentOpen =
+        (activeTarget?.kind === 'room' && activeTarget.data.id === roomId) ||
+        (activeTarget?.kind === 'user' && roomId === getDirectRoomId(currentUser.username, activeTarget.data.username));
+
+      if (isCurrentOpen) {
         appendMessageBubble(msg);
       } else if (!isFromMe) {
-        unreadCounts[peerKey] = (unreadCounts[peerKey] || 0) + 1;
+        unreadCounts[badgeKey] = (unreadCounts[badgeKey] || 0) + 1;
       }
-      renderLists();
+      renderAllLists();
     });
 
     socket.on('user_typing', ({ from, isTyping }) => {
-      if (activePeer && activePeer.username.toLowerCase() === from.toLowerCase()) {
+      if (activeTarget?.kind === 'user' && activeTarget.data.username.toLowerCase() === from.toLowerCase()) {
         document.getElementById('roomStatus').textContent = isTyping
           ? 'печатает...'
-          : (activePeer.online ? 'в сети' : activePeer.lastSeen);
+          : (activeTarget.data.online ? 'в сети' : activeTarget.data.lastSeen);
       }
     });
 
-    function getRoomId(u1, u2) {
-      return [u1.toLowerCase(), u2.toLowerCase()].sort().join('__');
+    function getDirectRoomId(u1, u2) {
+      return 'dm__' + [u1.toLowerCase(), u2.toLowerCase()].sort().join('__');
     }
 
     function renderAvatarHTML(user) {
@@ -1633,7 +1714,7 @@
       });
     }
 
-    function renderLists() {
+    function renderAllLists() {
       if (!currentUser) return;
       const myKey = currentUser.username.toLowerCase();
       const onlineUsers = allUsers.filter(u => u.online);
@@ -1645,26 +1726,50 @@
       badge.style.display = totalUnread > 0 ? 'inline-block' : 'none';
 
       const qChat = document.getElementById('chatSearchInput').value.trim().toLowerCase();
-      const peers = allUsers.filter(u =>
-        !qChat || u.name.toLowerCase().includes(qChat) || u.username.toLowerCase().includes(qChat)
-      );
-
       const chatContainer = document.getElementById('chatListContainer');
-      if (peers.length === 0) {
-        chatContainer.innerHTML = `<div class="empty-state t3d-text">Пока никого не найдено.<br>Откройте сайт на втором устройстве или во вкладке инкогнито и зарегистрируйте второй аккаунт.</div>`;
-      } else {
-        chatContainer.innerHTML = peers.map(u => {
+
+      const roomCards = allRooms
+        .filter(r => !qChat || r.title.toLowerCase().includes(qChat))
+        .map(r => {
+          const msgs = chatHistory[r.id] || [];
+          const lastMsg = msgs[msgs.length - 1];
+          const preview = lastMsg ? `${lastMsg.fromName || lastMsg.from}: ${lastMsg.text}` : (r.type === 'channel' ? 'Канал создан' : 'Группа создана');
+          const time = lastMsg ? lastMsg.time : '';
+          const unread = unreadCounts['r_' + r.id] || 0;
+          const iconBg = r.type === 'channel' ? 'linear-gradient(155deg,#4ade80,#16a34a)' : 'linear-gradient(155deg,#43a5f5,#2481cc)';
+          const tag = r.type === 'channel' ? 'Канал' : 'Группа';
+
+          return `
+            <div class="chat-item" onclick="openRoomById('${r.id}')">
+              <div class="avatar" style="background:${iconBg};">${r.title[0].toUpperCase()}</div>
+              <div class="chat-meta">
+                <div class="chat-top-row">
+                  <span class="chat-name t3d-text">${escapeHtml(r.title)} <span style="font-size:11px;color:var(--subtext);font-weight:500;">• ${tag}</span></span>
+                  <span class="chat-time">${time}</span>
+                </div>
+                <div class="chat-bottom-row">
+                  <span class="chat-preview">${escapeHtml(preview)}</span>
+                  ${unread > 0 ? `<span class="unread-pill">${unread}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+      const userCards = allUsers
+        .filter(u => !qChat || u.name.toLowerCase().includes(qChat) || u.username.toLowerCase().includes(qChat))
+        .map(u => {
           const isMe = u.username.toLowerCase() === myKey;
           const displayName = isMe ? `${u.name} (Избранное)` : u.name;
-          const roomId = getRoomId(currentUser.username, u.username);
+          const roomId = getDirectRoomId(currentUser.username, u.username);
           const msgs = chatHistory[roomId] || [];
           const lastMsg = msgs[msgs.length - 1];
           const preview = lastMsg ? lastMsg.text : `@${u.username} • ${u.online ? 'в сети' : u.lastSeen}`;
           const time = lastMsg ? lastMsg.time : '';
-          const unread = unreadCounts[u.username.toLowerCase()] || 0;
+          const unread = unreadCounts['u_' + u.username.toLowerCase()] || 0;
 
           return `
-            <div class="chat-item" onclick="openChatWith('${u.username}')">
+            <div class="chat-item" onclick="openUserChat('${u.username}')">
               <div style="position:relative;">
                 <div class="avatar">${renderAvatarHTML(u)}</div>
                 ${u.online ? '<span class="online-badge"></span>' : ''}
@@ -1681,7 +1786,13 @@
               </div>
             </div>
           `;
-        }).join('');
+        });
+
+      const combined = [...roomCards, ...userCards];
+      if (combined.length === 0) {
+        chatContainer.innerHTML = `<div class="empty-state t3d-text">Пока никого не найдено.<br>Откройте ссылку на другом устройстве или нажмите «+» для создания группы или канала.</div>`;
+      } else {
+        chatContainer.innerHTML = combined.join('');
         bind3dCardTilt(chatContainer);
       }
 
@@ -1693,10 +1804,10 @@
 
       const contactsContainer = document.getElementById('contactsListContainer');
       if (contacts.length === 0) {
-        contactsContainer.innerHTML = `<div class="empty-state t3d-text">Других зарегистрированных пользователей пока нет.<br>Откройте ссылку на другом устройстве, чтобы добавить контакт.</div>`;
+        contactsContainer.innerHTML = `<div class="empty-state t3d-text">Других зарегистрированных пользователей пока нет.</div>`;
       } else {
         contactsContainer.innerHTML = contacts.map(u => `
-          <div class="chat-item" onclick="openChatWith('${u.username}')">
+          <div class="chat-item" onclick="openUserChat('${u.username}')">
             <div class="avatar">${renderAvatarHTML(u)}</div>
             <div class="chat-meta">
               <div class="chat-top-row">
@@ -1712,16 +1823,176 @@
         `).join('');
         bind3dCardTilt(contactsContainer);
       }
+
+      renderNewMessageContacts();
     }
 
-    document.getElementById('chatSearchInput').addEventListener('input', renderLists);
-    document.getElementById('contactSearchInput').addEventListener('input', renderLists);
+    const newMsgScreen = document.getElementById('new-msg-screen');
+    document.getElementById('openNewMsgBtn').addEventListener('click', () => {
+      newMsgScreen.classList.add('open');
+      renderNewMessageContacts();
+    });
 
-    window.openChatWith = function(username) {
+    document.getElementById('closeNewMsgBtn').addEventListener('click', () => {
+      newMsgScreen.classList.remove('open');
+    });
+
+    document.getElementById('nmSearchToggleBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('nmSearchWrap');
+      const show = wrap.style.display === 'none';
+      wrap.style.display = show ? 'block' : 'none';
+      if (show) document.getElementById('nmSearchInput').focus();
+    });
+
+    document.getElementById('nmSearchInput').addEventListener('input', renderNewMessageContacts);
+
+    document.getElementById('nmSortLabelRow').addEventListener('click', () => {
+      sortByLastSeen = !sortByLastSeen;
+      document.getElementById('nmSortLabel').textContent = sortByLastSeen
+        ? 'Сортировка по времени захода'
+        : 'Сортировка по имени';
+      renderNewMessageContacts();
+    });
+
+    document.getElementById('nmSortCycleBtn').addEventListener('click', () => {
+      document.getElementById('nmSortLabelRow').click();
+    });
+
+    document.getElementById('nmAddContactBtn').addEventListener('click', () => {
+      const modal = document.getElementById('modalBackdrop');
+      document.getElementById('modalContent').innerHTML = `
+        <h3 class="t3d-title" style="font-size:18px;margin-bottom:10px;">Найти контакт по @username</h3>
+        <p style="font-size:13px;color:var(--subtext);margin-bottom:12px;">Введите @username зарегистрированного пользователя, чтобы открыть чат.</p>
+        <div class="field-group">
+          <input class="tg-input" id="findUsernameInput" type="text" placeholder="@username" />
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-3d" style="background:linear-gradient(180deg,#9ca3af,#6b7280);" onclick="closeModal()">Закрыть</button>
+          <button class="btn-3d" onclick="findAndOpenUser()">Открыть</button>
+        </div>
+      `;
+      modal.classList.add('open');
+    });
+
+    window.findAndOpenUser = function() {
+      const raw = (document.getElementById('findUsernameInput').value || '').replace(/^@+/, '').trim().toLowerCase();
+      if (!raw) return;
+      const found = allUsers.find(u => u.username.toLowerCase() === raw);
+      if (!found) {
+        showToast('Пользователь с таким @username пока не зарегистрирован');
+        return;
+      }
+      closeModal();
+      newMsgScreen.classList.remove('open');
+      openUserChat(found.username);
+    };
+
+    function renderNewMessageContacts() {
+      if (!currentUser) return;
+      const myKey = currentUser.username.toLowerCase();
+      const q = (document.getElementById('nmSearchInput').value || '').trim().toLowerCase();
+
+      let list = allUsers.filter(u =>
+        u.username.toLowerCase() !== myKey &&
+        (!q || u.name.toLowerCase().includes(q) || u.username.toLowerCase().includes(q))
+      );
+
+      if (sortByLastSeen) {
+        list.sort((a, b) => {
+          if (a.online && !b.online) return -1;
+          if (!a.online && b.online) return 1;
+          return (b.lastSeenTs || 0) - (a.lastSeenTs || 0);
+        });
+      } else {
+        list.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+      }
+
+      const container = document.getElementById('nmContactsList');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state t3d-text" style="padding:28px 16px;">Список контактов пуст.<br>Зарегистрируйте второй аккаунт с другого устройства.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(u => `
+        <div class="nm-contact-row" onclick="newMsgScreen.classList.remove('open'); openUserChat('${u.username}')">
+          <div class="avatar" style="width:44px;height:44px;font-size:16px;">${renderAvatarHTML(u)}</div>
+          <div style="flex:1;min-width:0;">
+            <div class="t3d-text" style="font-size:15.5px;font-weight:600;">${escapeHtml(u.name)}</div>
+            <div style="font-size:12.5px;color:${u.online ? 'var(--accent-dark)' : 'var(--subtext)'};">
+              ${u.online ? 'в сети' : u.lastSeen}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.openCreateRoomModal = function(type) {
+      const isChannel = type === 'channel';
+      const labelTitle = isChannel ? 'Создать канал' : 'Создать группу';
+      const others = allUsers.filter(u => u.username.toLowerCase() !== currentUser.username.toLowerCase());
+
+      const membersHtml = isChannel
+        ? ''
+        : `
+          <div class="field-group">
+            <label class="field-label">Участники</label>
+            <div style="max-height:160px;overflow-y:auto;">
+              ${others.length === 0 ? '<div style="font-size:13px;color:var(--subtext);">Других пользователей пока нет — группа создастся с вами.</div>' : others.map(u => `
+                <label class="member-check-row">
+                  <input type="checkbox" class="room-member-cb" value="${escapeHtml(u.username)}" />
+                  <span style="font-size:14px;font-weight:500;">${escapeHtml(u.name)} (@${escapeHtml(u.username)})</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      const modal = document.getElementById('modalBackdrop');
+      document.getElementById('modalContent').innerHTML = `
+        <h3 class="t3d-title" style="font-size:18px;margin-bottom:12px;">${labelTitle}</h3>
+        <div class="field-group">
+          <label class="field-label">${isChannel ? 'Название канала' : 'Название группы'}</label>
+          <input class="tg-input" id="roomTitleInput" type="text" placeholder="${isChannel ? 'Например: Новости Zeddov' : 'Например: Общий чат'}" maxlength="40" />
+        </div>
+        ${membersHtml}
+        <div style="display:flex;gap:10px;margin-top:14px;">
+          <button class="btn-3d" style="background:linear-gradient(180deg,#9ca3af,#6b7280);" onclick="closeModal()">Отмена</button>
+          <button class="btn-3d" onclick="submitCreateRoom('${type}')">Создать</button>
+        </div>
+      `;
+      modal.classList.add('open');
+    };
+
+    window.submitCreateRoom = function(type) {
+      const title = (document.getElementById('roomTitleInput').value || '').trim();
+      if (!title) {
+        showToast('Введите название');
+        return;
+      }
+      const members = Array.from(document.querySelectorAll('.room-member-cb:checked')).map(cb => cb.value);
+      socket.emit('create_room', { type, title, members }, (res) => {
+        if (!res || !res.ok) {
+          showToast(res?.error || 'Не удалось создать');
+          return;
+        }
+        if (!allRooms.some(r => r.id === res.room.id)) {
+          allRooms.unshift(res.room);
+        }
+        closeModal();
+        newMsgScreen.classList.remove('open');
+        renderAllLists();
+        openRoomById(res.room.id);
+      });
+    };
+
+    document.getElementById('chatSearchInput').addEventListener('input', renderAllLists);
+    document.getElementById('contactSearchInput').addEventListener('input', renderAllLists);
+
+    window.openUserChat = function(username) {
       const peer = allUsers.find(u => u.username.toLowerCase() === username.toLowerCase());
       if (!peer || !currentUser) return;
-      activePeer = peer;
-      unreadCounts[peer.username.toLowerCase()] = 0;
+      activeTarget = { kind: 'user', data: peer };
+      unreadCounts['u_' + peer.username.toLowerCase()] = 0;
 
       const isMe = peer.username.toLowerCase() === currentUser.username.toLowerCase();
       document.getElementById('roomAvatar').innerHTML = renderAvatarHTML(peer);
@@ -1732,15 +2003,39 @@
 
       const area = document.getElementById('messagesArea');
       area.innerHTML = '';
-      const roomId = getRoomId(currentUser.username, peer.username);
+      const roomId = getDirectRoomId(currentUser.username, peer.username);
       (chatHistory[roomId] || []).forEach(appendMessageBubble);
 
       document.getElementById('chat-room').classList.add('open');
-      renderLists();
+      renderAllLists();
+    };
+
+    window.openRoomById = function(roomId) {
+      const room = allRooms.find(r => r.id === roomId);
+      if (!room || !currentUser) return;
+      activeTarget = { kind: 'room', data: room };
+      unreadCounts['r_' + room.id] = 0;
+
+      const iconBg = room.type === 'channel' ? 'linear-gradient(155deg,#4ade80,#16a34a)' : 'linear-gradient(155deg,#43a5f5,#2481cc)';
+      const avEl = document.getElementById('roomAvatar');
+      avEl.style.background = iconBg;
+      avEl.innerHTML = room.title[0].toUpperCase();
+
+      document.getElementById('roomTitle').textContent = room.title;
+      document.getElementById('roomStatus').textContent = room.type === 'channel'
+        ? 'Канал'
+        : `Группа • ${room.members.length} участн.`;
+
+      const area = document.getElementById('messagesArea');
+      area.innerHTML = '';
+      (chatHistory[room.id] || []).forEach(appendMessageBubble);
+
+      document.getElementById('chat-room').classList.add('open');
+      renderAllLists();
     };
 
     window.openSavedMessages = function() {
-      if (currentUser) openChatWith(currentUser.username);
+      if (currentUser) openUserChat(currentUser.username);
     };
 
     function appendMessageBubble(msg) {
@@ -1748,7 +2043,13 @@
       const isOut = currentUser && msg.from.toLowerCase() === currentUser.username.toLowerCase();
       const div = document.createElement('div');
       div.className = `msg-bubble-3d ${isOut ? 'out' : 'in'}`;
-      div.innerHTML = `<span class="msg-content-3d">${escapeHtml(msg.text)}</span><span class="msg-time">${msg.time}</span>`;
+
+      const showSender = !isOut && activeTarget?.kind === 'room' && activeTarget.data.type === 'group';
+      const senderHtml = showSender
+        ? `<span class="msg-sender-tag">${escapeHtml(msg.fromName || msg.from)}</span>`
+        : '';
+
+      div.innerHTML = `${senderHtml}<span class="msg-content-3d">${escapeHtml(msg.text)}</span><span class="msg-time">${msg.time}</span>`;
 
       div.addEventListener('mousemove', (e) => {
         const rect = div.getBoundingClientRect();
@@ -1765,19 +2066,19 @@
     }
 
     document.getElementById('closeRoomBtn').addEventListener('click', () => {
-      if (activePeer) {
-        socket.emit('typing', { to: activePeer.username, isTyping: false });
+      if (activeTarget?.kind === 'user') {
+        socket.emit('typing', { to: activeTarget.data.username, isTyping: false });
       }
-      activePeer = null;
+      activeTarget = null;
       document.getElementById('chat-room').classList.remove('open');
     });
 
     document.getElementById('msgInput').addEventListener('input', () => {
-      if (!activePeer) return;
-      socket.emit('typing', { to: activePeer.username, isTyping: true });
+      if (activeTarget?.kind !== 'user') return;
+      socket.emit('typing', { to: activeTarget.data.username, isTyping: true });
       clearTimeout(typingTimeout);
       typingTimeout = setTimeout(() => {
-        if (activePeer) socket.emit('typing', { to: activePeer.username, isTyping: false });
+        if (activeTarget?.kind === 'user') socket.emit('typing', { to: activeTarget.data.username, isTyping: false });
       }, 1200);
     });
 
@@ -1785,25 +2086,33 @@
       e.preventDefault();
       const input = document.getElementById('msgInput');
       const text = input.value.trim();
-      if (!text || !activePeer) return;
+      if (!text || !activeTarget) return;
       input.value = '';
-      socket.emit('typing', { to: activePeer.username, isTyping: false });
-      socket.emit('send_message', { to: activePeer.username, text });
+
+      if (activeTarget.kind === 'room') {
+        socket.emit('send_message', {
+          roomId: activeTarget.data.id,
+          isGroupOrChannel: true,
+          text
+        });
+      } else {
+        socket.emit('typing', { to: activeTarget.data.username, isTyping: false });
+        socket.emit('send_message', {
+          to: activeTarget.data.username,
+          text
+        });
+      }
     });
 
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => {
+        newMsgScreen.classList.remove('open');
         document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const tab = btn.dataset.tab;
         document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
         document.getElementById(`tab-${tab}`).classList.add('active');
       });
-    });
-
-    document.getElementById('newChatFab').addEventListener('click', () => {
-      document.querySelector('[data-tab="contacts"]').click();
-      document.getElementById('contactSearchInput').focus();
     });
 
     window.toggleDarkTheme = function() {
