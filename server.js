@@ -6,24 +6,52 @@ const path = require('path');
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
-  maxHttpBufferSize: 5e6, // Лимит 5 МБ для передачи фото-аватарок
+  maxHttpBufferSize: 5e6,
   cors: { origin: '*' }
 });
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
-// Хранилище пользователей и чатов в памяти сервера
-// Примечание: на бесплатном тарифе Render при перезапуске контейнера память очищается
-const users = new Map();       // username (lowercase) -> { name, username, phone, bio, avatar, online, lastSeen }
-const socketToUser = new Map(); // socket.id -> username (lowercase)
-const messages = new Map();    // roomId -> Array<{ id, from, to, text, time, read }>
+const users = new Map();
+const socketToUser = new Map();
+const messages = new Map();
+const groupsAndChannels = new Map();
 
-function getRoomId(u1, u2) {
-  return [u1.toLowerCase(), u2.toLowerCase()].sort().join('__');
+function getDirectRoomId(u1, u2) {
+  return 'dm__' + [u1.toLowerCase(), u2.toLowerCase()].sort().join('__');
+}
+
+function nowTimeStr() {
+  return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+}
+
+function getAllUsersArray() {
+  return Array.from(users.values()).map(u => ({
+    name: u.name,
+    username: u.username,
+    phone: u.phone,
+    bio: u.bio,
+    avatar: u.avatar,
+    online: u.online,
+    lastSeen: u.lastSeen,
+    lastSeenTs: u.lastSeenTs || 0
+  }));
+}
+
+function getRoomsForUser(key) {
+  const result = [];
+  for (const room of groupsAndChannels.values()) {
+    if (room.type === 'channel' || room.members.includes(key)) {
+      result.push(room);
+    }
+  }
+  return result;
 }
 
 io.on('connection', (socket) => {
-  // Регистрация или вход пользователя
   socket.on('auth', (userData, callback) => {
     if (!userData || !userData.username || !userData.name) {
       return callback?.({ ok: false, error: 'Заполните имя и @username' });
@@ -37,11 +65,11 @@ io.on('connection', (socket) => {
     }
 
     const existing = users.get(key);
-    // Если ник занят другим телефоном — отклоняем
     if (existing && existing.phone !== userData.phone && !userData.isReconnect) {
       return callback?.({ ok: false, error: 'Этот @username уже занят' });
     }
 
+    const nowTs = Date.now();
     const profile = {
       name: userData.name.trim(),
       username: cleanUsername,
@@ -49,38 +77,37 @@ io.on('connection', (socket) => {
       bio: userData.bio !== undefined ? userData.bio : (existing?.bio || ''),
       avatar: userData.avatar !== undefined ? userData.avatar : (existing?.avatar || ''),
       online: true,
-      lastSeen: 'в сети'
+      lastSeen: 'в сети',
+      lastSeenTs: nowTs
     };
 
     users.set(key, profile);
     socketToUser.set(socket.id, key);
     socket.join(`user:${key}`);
 
-    // Отправляем клиенту список всех зарегистрированных пользователей и его историю
-    const allUsers = Array.from(users.values()).map(u => ({
-      name: u.name,
-      username: u.username,
-      phone: u.phone,
-      bio: u.bio,
-      avatar: u.avatar,
-      online: u.online,
-      lastSeen: u.lastSeen
-    }));
-
     const userHistory = {};
     for (const [roomId, msgs] of messages.entries()) {
-      if (roomId.split('__').includes(key)) {
+      if (roomId.startsWith('dm__') && roomId.split('__').includes(key)) {
         userHistory[roomId] = msgs;
       }
     }
 
-    callback?.({ ok: true, profile, users: allUsers, history: userHistory });
+    for (const room of groupsAndChannels.values()) {
+      socket.join(`room:${room.id}`);
+      userHistory[room.id] = room.messages || [];
+    }
 
-    // Уведомляем всех о новом пользователе / статусе онлайн
+    callback?.({
+      ok: true,
+      profile,
+      users: getAllUsersArray(),
+      rooms: getRoomsForUser(key),
+      history: userHistory
+    });
+
     io.emit('user_updated', profile);
   });
 
-  // Обновление профиля (аватар, имя, о себе)
   socket.on('update_profile', (updates, callback) => {
     const key = socketToUser.get(socket.id);
     if (!key || !users.has(key)) return;
@@ -90,51 +117,82 @@ io.on('connection', (socket) => {
       ...current,
       name: updates.name ? updates.name.trim() : current.name,
       bio: updates.bio !== undefined ? updates.bio : current.bio,
-      avatar: updates.avatar !== undefined ? updates.avatar : current.avatar
+      avatar: updates.avatar !== undefined ? updates.avatar : current.avatar,
+      lastSeenTs: Date.now()
     };
     users.set(key, updated);
     io.emit('user_updated', updated);
     callback?.({ ok: true, profile: updated });
   });
 
-  // Поиск пользователей по нику или имени
-  socket.on('search_users', (query, callback) => {
-    const q = (query || '').replace(/^@+/, '').trim().toLowerCase();
-    const list = Array.from(users.values()).filter(u =>
-      !q || u.username.toLowerCase().includes(q) || u.name.toLowerCase().includes(q)
-    );
-    callback?.(list);
+  socket.on('create_room', ({ type, title, members }, callback) => {
+    const key = socketToUser.get(socket.id);
+    if (!key || !users.has(key)) return;
+
+    const cleanTitle = (title || '').trim();
+    if (!cleanTitle) {
+      return callback?.({ ok: false, error: 'Введите название' });
+    }
+
+    const roomType = type === 'channel' ? 'channel' : 'group';
+    const roomId = `${roomType}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const cleanMembers = Array.from(new Set([
+      key,
+      ...(Array.isArray(members) ? members.map(m => String(m).replace(/^@+/, '').toLowerCase()) : [])
+    ])).filter(m => users.has(m));
+
+    const roomObj = {
+      id: roomId,
+      type: roomType,
+      title: cleanTitle,
+      owner: key,
+      members: cleanMembers,
+      messages: []
+    };
+
+    groupsAndChannels.set(roomId, roomObj);
+    messages.set(roomId, roomObj.messages);
+    io.socketsJoin(`room:${roomId}`);
+
+    io.emit('room_created', roomObj);
+    callback?.({ ok: true, room: roomObj });
   });
 
-  // Отправка личного сообщения
-  socket.on('send_message', ({ to, text }, callback) => {
+  socket.on('send_message', ({ to, roomId: directRoomId, isGroupOrChannel, text }, callback) => {
     const fromKey = socketToUser.get(socket.id);
-    if (!fromKey || !to || !text || !text.trim()) return;
-
-    const toKey = to.replace(/^@+/, '').trim().toLowerCase();
-    const roomId = getRoomId(fromKey, toKey);
-
-    const now = new Date();
-    const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    if (!fromKey || !text || !text.trim()) return;
 
     const msg = {
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
       from: users.get(fromKey)?.username || fromKey,
-      to: users.get(toKey)?.username || to,
+      fromName: users.get(fromKey)?.name || fromKey,
       text: text.trim(),
-      time: timeStr,
+      time: nowTimeStr(),
       timestamp: Date.now()
     };
+
+    if (isGroupOrChannel && directRoomId && groupsAndChannels.has(directRoomId)) {
+      const room = groupsAndChannels.get(directRoomId);
+      msg.roomId = directRoomId;
+      room.messages.push(msg);
+      messages.set(directRoomId, room.messages);
+      io.to(`room:${directRoomId}`).emit('new_message', { roomId: directRoomId, msg });
+      return callback?.({ ok: true, msg });
+    }
+
+    if (!to) return;
+    const toKey = to.replace(/^@+/, '').trim().toLowerCase();
+    const roomId = getDirectRoomId(fromKey, toKey);
+    msg.to = users.get(toKey)?.username || to;
+    msg.roomId = roomId;
 
     if (!messages.has(roomId)) messages.set(roomId, []);
     messages.get(roomId).push(msg);
 
-    // Доставляем отправителю и получателю в реальном времени
     io.to(`user:${fromKey}`).to(`user:${toKey}`).emit('new_message', { roomId, msg });
     callback?.({ ok: true, msg });
   });
 
-  // Индикатор «печатает...»
   socket.on('typing', ({ to, isTyping }) => {
     const fromKey = socketToUser.get(socket.id);
     if (!fromKey || !to) return;
@@ -145,18 +203,17 @@ io.on('connection', (socket) => {
     });
   });
 
-  // Отключение клиента
   socket.on('disconnect', () => {
     const key = socketToUser.get(socket.id);
     socketToUser.delete(socket.id);
     if (key && users.has(key)) {
-      // Проверяем, не остались ли другие вкладки этого пользователя
       const stillConnected = Array.from(socketToUser.values()).includes(key);
       if (!stillConnected) {
         const u = users.get(key);
-        const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        const nowTs = Date.now();
         u.online = false;
-        u.lastSeen = `был(а) в ${time}`;
+        u.lastSeen = `был(а) в ${nowTimeStr()}`;
+        u.lastSeenTs = nowTs;
         users.set(key, u);
         io.emit('user_updated', u);
       }
